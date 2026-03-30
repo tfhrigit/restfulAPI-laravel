@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>shooter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+    <div id="menu" class="overlay">
+    <div class="menu-content">
+    <div class="logo-area" style="text-align: center; display: flex; justify-content: center; align-items: center; min-height: 100px;">
+    <img src="assets/logo.png" alt="shooter logo" style="max-width: 170px; max-height: 100px; display: block;">
+    </div>
+    <div class="input-group" id="profile-section">
+    <label>player account</label>
+    <div id="guest-controls">
+    <div class="auth-buttons">
+    <button id="show-signin-btn" class="btn-green">sign in</button>
+    <button id="show-signup-btn" class="btn-brown">sign up</button>
+    </div>
+    </div>
+    <div id="user-controls" class="hidden">
+    <div class="user-info">
+    <span>welcome, <b id="auth-username">user</b></span>
+    <button id="signout-btn" class="btn-red">sign out</button>
+    </div>
+    </div>
+    <select id="level-select">
+    <option value="">select level</option>
+    <option value="easy">easy (50s)</option>
+    <option value="medium">medium (35s)</option>
+    <option value="hard">hard (25s)</option>
+    </select>
+    </div>
+    <div class="selection-box">
+    <label>choose your weapon</label>
+    <div class="selection-row">
+    <label class="option-item" for="gun-pistol">
+    <div class="gun-icon pistol"></div>
+    <input type="radio" name="gun" id="gun-pistol" value="pistol" checked>
+    <span>pistol</span>
+    </label>
+    <label class="option-item" for="gun-rifle">
+    <div class="gun-icon rifle"></div>
+    <input type="radio" name="gun" id="gun-rifle" value="rifle">
+    <span>rifle</span>
+    </label>
+    </div>
+    </div>
+    <div class="selection-box">
+    <label>choose target type</label>
+    <div class="selection-row">
+    <label class="option-item" for="target1">
+    <div class="target-icon target1"></div>
+    <input type="radio" name="target" id="target1" value="target1" checked>
+    </label>
+    <label class="option-item" for="target2">
+    <div class="target-icon target2"></div>
+    <input type="radio" name="target" id="target2" value="target2">
+    </label>
+    <label class="option-item" for="target3">
+    <div class="target-icon target3"></div>
+    <input type="radio" name="target" id="target3" value="target3">
+    </label>
+    </div>
+    </div>
+    <div class="button-group">
+    <button id="start-btn" class="btn-green" disabled>play game</button>
+    <button id="instruction-btn" class="btn-brown">instruction</button>
+    </div>
+    </div>
+    </div>
+    <div id="signin-overlay" class="overlay hidden">
+    <div class="menu-content auth-box">
+    <h2>sign in</h2>
+    <div class="input-group">
+    <label>username</label>
+    <input type="text" id="signin-username" placeholder="username">
+    <label>password</label>
+    <div class="password-wrapper">
+    <input type="password" id="signin-password" placeholder="password">
+    <button type="button" class="toggle-password" data-target="signin-password">👁️</button>
+    </div>
+    </div>
+    <div class="button-group">
+    <button id="signin-submit-btn" class="btn-green">sign in</button>
+    <button id="close-signin-btn" class="btn-brown">back</button>
+    </div>
+    <p class="auth-switch">don't have an account? <span id="to-signup">sign up</span></p>
+    </div>
+    </div>
+    <div id="signup-overlay" class="overlay hidden">
+    <div class="menu-content auth-box">
+    <h2>sign up</h2>
+    <div class="input-group">
+    <label>username</label>
+    <input type="text" id="signup-username" placeholder="new username">
+    <label>password</label>
+    <div class="password-wrapper">
+    <input type="password" id="signup-password" placeholder="new password">
+    <button type="button" class="toggle-password" data-target="signup-password">👁️</button>
+    </div>
+    </div>
+    <div class="button-group">
+    <button id="signup-submit-btn" class="btn-green">sign up</button>
+    <button id="close-signup-btn" class="btn-brown">back</button>
+    </div>
+    <p class="auth-switch">already have an account? <span id="to-signin">sign in</span></p>
+    </div>
+    </div>
+    <div id="instruction-overlay" class="overlay hidden">
+    <div class="instruction-box">
+    <button id="close-instruction" class="close-btn">✖</button>
+    <h2>how to play game</h2>
+    <ol>
+    <li>input username</li>
+    <li>point the pointer at the target</li>
+    <li>click to shoot</li>
+    <li>get as many points as possible</li>
+    <li>enjoy!</li>
+    </ol>
+    </div>
+    </div>
+    <div id="hud" class="hidden">
+    <div class="hud-top">
+    <div class="hud-item left">player name : <span id="display-username">-</span></div>
+    <div class="hud-item center">score : <span id="score">0</span></div>
+    <div class="hud-item right">time : <span id="timer">00:00</span></div>
+    </div>
+    <div id="countdown-overlay" class="game-overlay hidden">
+    <span id="countdown-text">3</span>
+    </div>
+    <div id="pause-overlay" class="game-overlay hidden">
+    <h1>paused</h1>
+    <button id="continue-btn" class="btn-green">continue</button>
+    </div>
+    </div>
+    <div id="game-area" class="hidden">
+    <div class="stage-container">
+    <canvas id="gameCanvas" width="750" height="530"></canvas>
+    <div id="crosshair"></div>
+    <div id="gun-wrapper">
+    <div id="gun-fps"></div>
+    </div>
+    </div>
+    <aside id="sidebar">
+    <h3>leaderboard</h3>
+    <select id="sort-leaderboard">
+    <option value="score">sort by score</option>
+    <option value="name">sort by name</option>
+    </select>
+    <button id="clear-all-btn" class="btn-clear-all">clear all history</button>
+    <div id="leaderboard-list">
+    </div>
+    </aside>
+    </div>
+    <div id="game-over" class="overlay hidden">
+    <div class="result-box">
+    <h1>game over</h1>
+    <div class="result-info">
+    <p>player: <span id="result-username"></span></p>
+    <p>total score: <span id="final-score">0</span></p>
+    </div>
+    <div class="button-group">
+    <button id="save-score-btn" class="btn-green">save score</button>
+    <button id="restart-btn" class="btn-brown">restart</button>
+    </div>
+    </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>

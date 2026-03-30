@@ -1,0 +1,537 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+body {
+    background-color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+}
+
+#game-container {
+    position: relative;
+    width: 1000px;
+    height: 600px;
+    background: #e9f5db;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.4);
+    border: 8px solid #333;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.game-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 500;
+    color: white;
+}
+
+#countdown-text {
+    font-size: 150px;
+    font-weight: bold;
+    text-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.logo-area {
+    margin-top: 5px;
+}
+
+.menu-content {
+    width: 95%;
+    max-width: 650px;
+    height: auto;
+    max-height: 520px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    text-align: center;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+    overflow-y: hidden;
+}
+
+.input-group {
+    width: 80%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.input-group label,
+.selection-box label {
+    font-weight: bold;
+    color: #555;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+input[type="text"],
+input[type="text"]:focus,
+input[type="password"]:focus,
+select:focus {
+    outline: none;
+    border-color: #4a7c2c;
+}
+
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input {
+    width: 100%;
+    padding-right: 40px !important;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+input[type="text"],
+input[type="password"],
+select {
+    padding: 6px 10px;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    font-size: 13px;
+    background: #f8f9fa;
+    color: #333;
+    outline: none;
+}
+
+.auth-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 5px;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+.user-info b {
+    color: #4a7c2c;
+    font-size: 16px;
+}
+
+.auth-box {
+    max-width: 400px !important;
+    gap: 15px !important;
+}
+
+.auth-switch {
+    font-size: 13px;
+    color: #666;
+}
+
+.auth-switch span {
+    color: #4a7c2c;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.btn-red {
+    background: #ff4757;
+}
+
+.selection-box {
+    width: 95%;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.selection-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+}
+
+.option-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    cursor: pointer;
+    transition: transform 0.2s;
+    padding: 5px;
+}
+
+.option-item:hover {
+    transform: scale(1.1);
+}
+
+.option-item span {
+    font-size: 11px;
+    font-weight: bold;
+    color: #444;
+}
+
+.gun-icon {
+    width: 60px;
+    height: 40px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    margin-bottom: 2px;
+}
+
+.gun-icon.pistol {
+    background-image: url('assets/pistol.png');
+}
+
+.gun-icon.rifle {
+    background-image: url('assets/rifle.png');
+}
+
+.target-icon {
+    width: 40px;
+    height: 40px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.target-icon.target1 {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="white" stroke="black" stroke-width="2"/><circle cx="50" cy="50" r="38" fill="black" stroke="white"/><circle cx="50" cy="50" r="28" fill="blue" stroke="white"/><circle cx="50" cy="50" r="18" fill="red" stroke="white"/><circle cx="50" cy="50" r="8" fill="gold" stroke="black"/></svg>');
+}
+
+.target-icon.target2 {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="white" stroke="%23333" stroke-width="2"/><circle cx="50" cy="50" r="35" fill="cyan" stroke="white"/><circle cx="50" cy="50" r="20" fill="red" stroke="white"/><circle cx="50" cy="50" r="8" fill="gold" stroke="black"/></svg>');
+}
+
+.target-icon.target3 {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="red" stroke="black" stroke-width="4"/><circle cx="50" cy="50" r="30" fill="white" stroke="black" stroke-width="2"/><circle cx="50" cy="50" r="15" fill="red" stroke="black" stroke-width="2"/><circle cx="50" cy="50" r="6" fill="black"/></svg>');
+}
+
+input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.button-group {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+button {
+    padding: 8px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: filter 0.2s;
+}
+
+.btn-clear-all {
+    background: #ff4757;
+    font-size: 10px;
+    padding: 4px 8px;
+    width: 100%;
+    margin-top: 5px;
+}
+
+button:disabled {
+    filter: grayscale(1) opacity(0.5);
+    cursor: not-allowed;
+}
+
+.btn-green {
+    background: #009900;
+}
+
+.btn-brown {
+    background: #8B4513;
+}
+
+#hud {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.hud-top {
+    height: 70px;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    color: white;
+    font-weight: bold;
+    font-size: 15px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    position: absolute;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.hud-item {
+    flex: 1;
+    z-index: 10;
+}
+
+.hud-item.center {
+    text-align: center;
+}
+
+.hud-item.right {
+    text-align: right;
+}
+
+#game-area {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    margin-top: 70px;
+}
+
+.stage-container {
+    position: relative;
+    width: 750px;
+    height: 530px;
+    background: linear-gradient(#87ceeb, #e0f2f1);
+    cursor: none;
+    overflow: hidden;
+}
+
+#gameCanvas {
+    background: transparent;
+}
+
+#crosshair {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border: 2px solid #ff0000;
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 200;
+}
+
+#crosshair::before,
+#crosshair::after {
+    content: '';
+    position: absolute;
+    background: #ff0000;
+}
+
+#crosshair::before {
+    width: 100%;
+    height: 2px;
+    top: 18px;
+    left: 0;
+}
+
+#crosshair::after {
+    width: 2px;
+    height: 100%;
+    top: 0;
+    left: 18px;
+}
+
+#gun-wrapper {
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 250px;
+    height: 300px;
+    pointer-events: none;
+    z-index: 150;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#gun-fps {
+    width: 100%;
+    height: 100%;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: bottom center;
+}
+
+#gun-fps.pistol {
+    background-image: url('assets/pistol.png');
+}
+
+#gun-fps.rifle {
+    background-image: url('assets/rifle.png');
+}
+
+.gun-swap-anim {
+    transform: translateX(-50%) translateY(300px) !important;
+}
+
+#sidebar {
+    width: 250px;
+    background: #333;
+    color: white;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    height: 530px;
+    overflow-y: auto;
+}
+
+#sidebar h3 {
+    text-align: center;
+    border-bottom: 2px solid #444;
+    padding-bottom: 10px;
+}
+
+#sidebar select {
+    width: 100%;
+    background: #fff;
+    color: #333;
+    margin-top: 5px;
+}
+
+#leaderboard-list {
+    overflow-y: auto;
+    flex: 1;
+}
+
+.leaderboard-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #444;
+}
+
+.leaderboard-info b {
+    display: block;
+    font-size: 14px;
+    color: #fff;
+}
+
+.leaderboard-info p {
+    font-size: 12px;
+    color: #aaa;
+}
+
+.leaderboard-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.btn-detail {
+    background: #ffd700;
+    color: #000;
+    padding: 2px 8px;
+    font-size: 10px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.btn-delete {
+    background: #ff4757;
+    color: white;
+    padding: 2px 8px;
+    font-size: 10px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.instruction-box,
+.result-box {
+    background: transparent;
+    color: #333;
+    padding: 20px;
+    position: relative;
+    max-width: 500px;
+    width: 95%;
+    box-shadow: none;
+}
+
+.instruction-box ol {
+    margin: 20px 0 0 25px;
+    line-height: 1.8;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #ff4757;
+    width: 32px;
+    height: 32px;
+    line-height: 32px;
+    border-radius: 50%;
+    color: white;
+    font-size: 18px;
+    padding: 0;
+}
+
+.hidden {
+    display: none !important;
+}
